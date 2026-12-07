@@ -89,8 +89,3 @@ Run the program from inside the project folder so it finds the `.txt` data files
 - Balance changes rewrite `accounts.txt` through a temporary file. The program has no locking, so it is for one user at a time.
 - Transfers do not roll back if a step fails halfway.
 - `Savior.txt` is only a note with the compile commands.
-
-## Before publishing to GitHub
-
-- `accounts.txt` and the other `.txt` files hold sample data with names and passwords. Delete them or replace them with fake data.
-- Remove the compiled files (`*.exe`, `obj/`, `bin/`). Add them to `.gitignore`.
