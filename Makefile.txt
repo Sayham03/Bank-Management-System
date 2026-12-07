@@ -1,0 +1,68 @@
+# Makefile for ASTHA BANK System
+# Simple Makefile for beginners - works on Windows with MinGW
+
+# Compiler
+CC = gcc
+
+# Compiler flags
+CFLAGS = -Wall -std=c11
+
+# Target executable name (add .exe for Windows)
+ifeq ($(OS),Windows_NT)
+    TARGET = astha_bank.exe
+    RM = del /Q
+    RMDIR = rmdir /S /Q
+else
+    TARGET = astha_bank
+    RM = rm -f
+    RMDIR = rm -rf
+endif
+
+# Source files
+SOURCES = main.c account.c login.c transactions.c savings_loan.c transfer.c admin.c
+
+# Object files
+OBJECTS = main.o account.o login.o transactions.o savings_loan.o transfer.o admin.o
+
+# Default target - build the executable
+all: $(TARGET)
+	@echo Build complete! Run the program with: $(TARGET)
+
+# Link object files to create executable
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJECTS)
+
+# Compile individual source files
+main.o: main.c
+	$(CC) $(CFLAGS) -c main.c
+
+account.o: account.c account.h
+	$(CC) $(CFLAGS) -c account.c
+
+login.o: login.c login.h account.h
+	$(CC) $(CFLAGS) -c login.c
+
+transactions.o: transactions.c transactions.h account.h
+	$(CC) $(CFLAGS) -c transactions.c
+
+savings_loan.o: savings_loan.c savings_loan.h account.h
+	$(CC) $(CFLAGS) -c savings_loan.c
+
+transfer.o: transfer.c transfer.h account.h
+	$(CC) $(CFLAGS) -c transfer.c
+
+admin.o: admin.c admin.h account.h
+	$(CC) $(CFLAGS) -c admin.c
+
+# Clean build files
+clean:
+ifeq ($(OS),Windows_NT)
+	if exist *.o del /Q *.o
+	if exist $(TARGET) del /Q $(TARGET)
+else
+	$(RM) $(OBJECTS) $(TARGET)
+endif
+	@echo Clean complete!
+
+# Phony targets
+.PHONY: all clean

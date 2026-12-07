@@ -1,0 +1,5 @@
+cd "C:\Users\Lenovo\OneDrive\Desktop\shahria project\bank project"
+
+gcc main.c account.c login.c transactions.c savings_loan.c transfer.c admin.c -o astha_bank.exe
+
+astha_bank.exe
